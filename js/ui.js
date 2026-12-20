@@ -22,3 +22,21 @@
     if (file) onFileSelected(file);
   });
 }
+
+export function updateCompareStatus(currentHash, expectedHash, statusEl) {
+  const cleanExpected = expectedHash.trim().toLowerCase();
+  statusEl.className = "status-badge";
+
+  if (!cleanExpected || !currentHash) {
+    statusEl.textContent = "";
+    return;
+  }
+
+  if (currentHash.toLowerCase() === cleanExpected) {
+    statusEl.textContent = "Integridad verificada: los hashes coinciden.";
+    statusEl.classList.add("match");
+  } else {
+    statusEl.textContent = "Alerta: los hashes no coinciden.";
+    statusEl.classList.add("mismatch");
+  }
+}
