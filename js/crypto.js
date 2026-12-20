@@ -10,3 +10,9 @@ export async function hashText(text) {
   const digest = await crypto.subtle.digest("SHA-256", data);
   return bufferToHex(digest);
 }
+
+export async function hashFile(file) {
+  const buffer = await file.arrayBuffer();
+  const digest = await crypto.subtle.digest("SHA-256", buffer);
+  return bufferToHex(digest);
+}
