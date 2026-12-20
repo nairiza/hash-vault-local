@@ -40,3 +40,25 @@ export function updateCompareStatus(currentHash, expectedHash, statusEl) {
     statusEl.classList.add("mismatch");
   }
 }
+
+export function renderHistory(listEl, history, onCopy) {
+  listEl.innerHTML = "";
+  if (!history.length) {
+    listEl.innerHTML = `<li class="history-item">Sin auditorías registradas aún.</li>`;
+    return;
+  }
+
+  history.forEach((item) => {
+    const li = document.createElement("li");
+    li.className = "history-item";
+    li.innerHTML = `
+      <div>
+        <strong>${item.label}</strong><br />
+        <code>${item.hash.slice(0, 24)}...</code>
+      </div>
+      <button class="btn secondary" type="button">Copiar</button>
+    `;
+    li.querySelector("button").addEventListener("click", () => onCopy(item.hash));
+    listEl.appendChild(li);
+  });
+}
