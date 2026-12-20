@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hash Vault Local | Auditor SHA-256</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="glass header">
+      <h1>Hash Vault Local</h1>
+      <p>Verificación de integridad SHA-256 100% offline</p>
+    </header>
+
+    <section class="glass card">
+      <h2>Generar Hash de Texto</h2>
+      <textarea id="text-input" rows="3" placeholder="Escribe o pega texto aquí..."></textarea>
+      <div class="actions">
+        <button id="btn-hash-text" class="btn primary">Calcular SHA-256</button>
+        <button id="btn-clear" class="btn secondary">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <h2>Auditar Archivo</h2>
+      <div id="drop-zone" class="drop-zone">
+        <p>Arrastra un archivo aquí o haz clic para seleccionarlo</p>
+        <input type="file" id="file-input" hidden />
+      </div>
+    </section>
+
+    <section class="glass card">
+      <h2>Resultado y Comparador</h2>
+      <div class="hash-output">
+        <code id="hash-result">Sin calcular aún...</code>
+        <button id="btn-copy" class="btn secondary">Copiar</button>
+      </div>
+      <input type="text" id="compare-input" placeholder="Pega un hash esperado para comparar..." />
+      <div id="compare-status" class="status-badge"></div>
+    </section>
+
+    <section class="glass card">
+      <div class="history-header">
+        <h2>Historial Local</h2>
+        <button id="btn-export" class="btn primary">Exportar JSON</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
