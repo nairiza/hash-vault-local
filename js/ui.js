@@ -1,4 +1,15 @@
-﻿export function setupDropZone(dropZone, fileInput, onFileSelected) {
+﻿let toastTimer;
+
+export function showToast(toastEl, message) {
+  toastEl.textContent = message;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("show");
+  }, 2200);
+}
+
+export function setupDropZone(dropZone, fileInput, onFileSelected) {
   dropZone.addEventListener("click", () => fileInput.click());
 
   fileInput.addEventListener("change", (e) => {
